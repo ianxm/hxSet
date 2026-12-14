@@ -1,5 +1,15 @@
 class TestSimpleSet extends haxe.unit.TestCase
 {
+    public function testSimpleNew()
+    {
+        var set = new SimpleSet<Int>([1,2,3]);
+        assertTrue(set.has(1));
+        assertTrue(set.has(2));
+        assertTrue(set.has(3));
+        assertFalse(set.has(4));
+        assertFalse(set.has(101));
+    }
+
     public function testSimpleHas()
     {
         var set = new SimpleSet<Int>();

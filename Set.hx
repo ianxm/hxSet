@@ -15,7 +15,6 @@ class Set<K,V>
        override this to use the field of an object as the key. By default return the value as the key if K and V are the
        same type.
      */
-    
     public dynamic function getKey(val :V) :K
     {
         throw "getKey must be overridden";
@@ -24,14 +23,21 @@ class Set<K,V>
     /**
        create an empty set
      */
-    public function new()
+    public function new(?getKey :V->K, ?items :Iterable<V>)
     {
         vals = new BalancedTree<K,V>();
         length = 0;
+
+        if( getKey != null ){
+            this.getKey = getKey;
+        }
+        if( items != null ){
+            union(items);
+        }
     }
 
     /**
-       add an item to the set if the key doesn't already exist.
+       add an item to the set if the key doesn't already exist. use union to add multiple.
        returns true if it was added
      */
     public function add(item :V) :Bool
@@ -126,11 +132,15 @@ class Set<K,V>
         remove items that are in the given iterable
         return the number of items removed
      */
-    public function minus(otherItems :Iterable<V>) :Int
+    public function minus(?otherKeys :Iterable<K>, ?otherItems :Iterable<V>) :Int
     {
         var count = 0;
-        for( ii in otherItems )
-            count += vals.remove(getKey(ii)) ? 1 : 0;
+        if( otherKeys != null )
+            for( ii in otherKeys )
+                count += vals.remove(ii) ? 1 : 0;
+        if( otherItems != null )
+            for( ii in otherItems )
+                count += vals.remove(getKey(ii)) ? 1 : 0;
         length -= count;
         return count;
     }

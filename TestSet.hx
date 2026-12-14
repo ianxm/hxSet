@@ -1,5 +1,21 @@
 class TestSet extends haxe.unit.TestCase
 {
+    public function testNew()
+    {
+        var data = [
+            {key: 1, value: 1.1},
+            {key: 2, value: 2.2},
+            {key: 3, value: 3.3}
+        ];
+        var getKey = val -> val.key;
+        var set = new Set<Int,{key:Int, value:Float}>(getKey, data);
+        assertTrue(set.has(1));
+        assertTrue(set.has(2));
+        assertTrue(set.has(3));
+        assertFalse(set.has(4));
+        assertFalse(set.has(101));
+    }
+
     public function testHas()
     {
         var set = new Set<Int,Int>();
@@ -109,6 +125,38 @@ class TestSet extends haxe.unit.TestCase
         assertFalse(set.has(1));
         assertTrue(set.has(2));
         assertFalse(set.has(3));
+        assertFalse(set.has(4));
+    }
+
+    public function testMinusKeys()
+    {
+        var data = [
+            {key: 1, value: 1.1},
+            {key: 2, value: 2.2},
+            {key: 3, value: 3.3}
+        ];
+        var getKey = val -> val.key;
+        var set = new Set<Int,{key:Int, value:Float}>(getKey, data);
+        assertEquals(2, set.minus([1,3,4]));
+        assertFalse(set.has(1));
+        assertTrue(set.has(2));
+        assertFalse(set.has(3));
+        assertFalse(set.has(4));
+    }
+
+    public function testMinusItem()
+    {
+        var data = [
+            {key: 1, value: 1.1},
+            {key: 2, value: 2.2},
+            {key: 3, value: 3.3}
+        ];
+        var getKey = val -> val.key;
+        var set = new Set<Int,{key:Int, value:Float}>(getKey, data);
+        assertEquals(1, set.minus([{key: 2, value: 2.2}]));
+        assertTrue(set.has(1));
+        assertFalse(set.has(2));
+        assertTrue(set.has(3));
         assertFalse(set.has(4));
     }
 

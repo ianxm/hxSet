@@ -10,10 +10,14 @@ class SimpleSet<V> extends Set<V,V>
     /**
        create an empty set
     */
-    public function new()
+    public function new(?items :Iterable<V>)
     {
         super();
-        getKey = (val) -> val;
+        getKey = val -> val;
+
+        if( items != null ){
+            union(items);
+        }
     }
 
     /**

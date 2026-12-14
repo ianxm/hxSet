@@ -8,14 +8,14 @@ Set should be used if you want to provide a function to generate a key
 from the given value to be used for comparison. SimpleSet should be
 used when the value itself should be used in comparisons.  For
 example, use SimpleSet if the set is made up of ints or strings.  Use
-ComplexSet if the set is made up of 'Person' objects, and you want to
-use the 'Person.name' field for comparison.
+Set if the set is made up of 'Person' objects, and you want to use the
+'Person.name' field for comparison.
 
 SimpleSet
 ---------
 
-new<V>()
-        create an empty set
+new<V>(?items :Iterable<V>)
+        create an empty set, optionally fill it with given items
         V is the type for the values the set will contain
 
 length
@@ -61,8 +61,9 @@ iterator()
 Set
 ----------
 
-new<K,V>()
-        create an empty set
+new<K,V>(?getKey :V->K, ?items :Iterable<V>)
+        create an empty set, optionally set getKey and fill it with given items
+        getKey must be given if items is given
         K is the type that will be used to compare values
         V is the value's type
 
@@ -97,8 +98,8 @@ intersection(otherItems :Iterable<V>) :Int
         remove items which are not in the given iterable
         returns the number of items removed
 
-minus(otherItems :Iterable<V>) :Int
-        remove items what are in given iterable
+minus(?otherKeys :Iterable<K>, ?otherItems :Iterable<V>) :Int
+        remove items with given keys in otherKeys, or items in otherItems
         return the number of items removed
 
 equals(otherSet :Set<V>) :Bool
